@@ -1759,7 +1759,8 @@ select.filter-input option {
      sanitised in the controller instead: tenant contact details are removed
      for everyone, and the agent-side fields for anyone not signed in. The old
      fallback serialised whole models, which bypassed that entirely. --}}
-<div id="properties-data" style="display: none;">{!! json_encode(\App\Support\PropertyPayload::forBrowser($propertiesForJson ?? [], auth()->check())) !!}</div>
+{{-- A script block, not a div: in a div the browser decodes entities in advert text ("&#16;" in a title became a control character and JSON.parse failed, so the map showed nothing). --}}
+<script type="application/json" id="properties-data">{!! json_encode(\App\Support\PropertyPayload::forBrowser($propertiesForJson ?? [], auth()->check()), JSON_HEX_TAG | JSON_HEX_AMP | JSON_INVALID_UTF8_SUBSTITUTE) !!}</script>
 
     <!-- Google Maps API -->
     @if(config('services.google.maps_api_key') && config('services.google.maps_api_key') !== 'YOUR_GOOGLE_MAPS_API_KEY')
